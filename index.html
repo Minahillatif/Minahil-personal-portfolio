@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manahil Latif | Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #061329;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        :root {
+            --cyan: #08c9f5;
+            --dark: #061329;
+            --card: #10294a;
+        }
+
+        /* Navigation */
+        header {
+            background: #0b1c35;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #16446b;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: var(--cyan);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cyan);
+        }
+
+        /* Home Section */
+        .home {
+            min-height: 400px;
+            padding: 65px 12%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            background: linear-gradient(120deg, #07152e, #06336b);
+        }
+
+        .home h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .home h1 span {
+            color: var(--cyan);
+        }
+
+        .home p {
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .profile {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 6px solid var(--cyan);
+            background: #10294a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            font-weight: bold;
+            color: var(--cyan);
+            box-shadow: 0 0 25px #08c9f5;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--cyan);
+            color: #061329;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* General Sections */
+        section {
+            padding: 55px 7%;
+        }
+
+        .section-title {
+            color: var(--cyan);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: #0a1b33;
+        }
+
+        .about p {
+            font-size: 17px;
+            color: #e0eaf5;
+        }
+
+        .about-box {
+            background: var(--card);
+            padding: 25px;
+            border-left: 4px solid var(--cyan);
+            border-radius: 12px;
+        }
+
+        /* Skills */
+        .skills {
+            background: #08162b;
+            text-align: center;
+        }
+
+        .skill-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill {
+            background: var(--card);
+            border: 1px solid var(--cyan);
+            padding: 20px;
+            border-radius: 12px;
+            width: 140px;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 0 15px #08c9f5;
+        }
+
+        .skill h3 {
+            color: var(--cyan);
+            margin-bottom: 8px;
+        }
+
+        /* Projects */
+        .projects {
+            background: #0a1b33;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card);
+            padding: 25px;
+            border: 1px solid var(--cyan);
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px #08c9f5;
+        }
+
+        .project-card h3 {
+            color: var(--cyan);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            background: #07152e;
+        }
+
+        .contact-info {
+            background: var(--card);
+            display: inline-block;
+            padding: 25px 40px;
+            border-radius: 15px;
+            border: 1px solid var(--cyan);
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            font-size: 17px;
+            margin: 10px 0;
+        }
+
+        .contact-info strong {
+            color: var(--cyan);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background: #0b1c35;
+            padding: 20px;
+            border-top: 1px solid #16446b;
+        }
+
+        footer span {
+            color: var(--cyan);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 45px 7%;
+            }
+
+            .home h1 {
+                font-size: 34px;
+            }
+
+            .home p {
+                font-size: 18px;
+            }
+
+            .profile {
+                width: 170px;
+                height: 170px;
+            }
+
+            .about,
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 40px 6%;
+            }
+
+            .contact-info {
+                padding: 20px;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">My Portfolio</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="home" id="home">
+
+        <div>
+            <h1>Hello, I'm <span>Manahil Latif</span></h1>
+
+            <p>
+                BS Information Technology Student
+                <br>
+                & Aspiring Web Developer
+            </p>
+
+            <a href="#about" class="btn">
+                Explore My Portfolio →
+            </a>
+        </div>
+
+        <div class="profile">
+            ML
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <div>
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-box">
+                <p>
+                    Hello! My name is Manahil Latif.
+                    I am a BS Information Technology student.
+                    I am passionate about technology,
+                    programming, and web development.
+
+                    I enjoy learning new skills and exploring
+                    modern technologies. My goal is to improve
+                    my knowledge and become a successful
+                    IT professional.
+                </p>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="section-title">My Education</h2>
+
+            <div class="about-box">
+                <h3>BS Information Technology</h3>
+                <p>
+                    Undergraduate Student
+                </p>
+                <p>
+                    Interested in Programming and Web Development.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skill-container">
+
+            <div class="skill">
+                <h3>HTML</h3>
+                <p>Web Structure</p>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <p>Web Styling</p>
+            </div>
+
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <p>Basic Scripting</p>
+            </div>
+
+            <div class="skill">
+                <h3>C++</h3>
+                <p>Programming</p>
+            </div>
+
+            <div class="skill">
+                <h3>Problem Solving</h3>
+                <p>Logical Thinking</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <h3>Project 01</h3>
+
+                <h4>Inventory Management System</h4>
+
+                <p>
+                    A C++ based academic project designed
+                    to manage products, quantities, and
+                    inventory records. It helps organize
+                    information efficiently.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Project 02</h3>
+
+                <h4>Personal Portfolio Website</h4>
+
+                <p>
+                    A personal website created using
+                    HTML and CSS to introduce myself,
+                    display my skills, and present
+                    my academic projects.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="contact-info">
+
+            <p>
+                <strong>Email:</strong><br>
+                latifsharif2010@gmail.com
+            </p>
+
+            <p>
+                <strong>Phone:</strong><br>
+                03186094587
+            </p>
+
+            <p>
+                <strong>Location:</strong><br>
+                Okara, Pakistan
+            </p>
+
+        </div>
+
+        <br>
+
+        <a
+            href="mailto:latifsharif2010@gmail.com"
+            class="btn"
+        >
+            Say Hello →
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            Manahil Latif. All Rights Reserved.
+        </p>
+
+        <p>
+            Designed with HTML and CSS.
+        </p>
+
+    </footer>
+
+    <script>
+        // Automatically display current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
